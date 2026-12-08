@@ -1,0 +1,202 @@
+GERMAN WHIST 1.0 - TEST REPORT
+==============================
+Date of testing: 7 December 2026
+Updated 7 December 2026 with the owner's run of the automated tests on
+Windows (section 3a).
+
+This report records only tests that were actually performed, and states
+plainly what could not be tested in the development environment.
+
+
+1. DEVELOPMENT AND TEST ENVIRONMENT
+-----------------------------------
+  * Linux x86-64 container (Ubuntu 24.04), GCC 13.3.
+  * Windows build: cross-compiled with MinGW-w64 GCC 13 (x86_64-w64-mingw32)
+    against the official SDL2 2.30.10 MinGW development package, linked
+    statically.
+  * The same C source was also built natively for Linux with SDL2 2.30.0,
+    and that build was run under a virtual X display (Xvfb) for the
+    interface tests below.
+
+
+2. BUILD CHECKS (PERFORMED)
+---------------------------
+  * GermanWhist.exe (Makefile cross build): compiles with -Wall -Wextra and
+    no warnings or errors. Optimised (-O2), stripped. Size 1,902,080 bytes.
+  * Same result through CMake (CMakeLists.txt) as a MinGW cross build and
+    as a native Linux build.
+  * PE inspection of GermanWhist.exe (objdump):
+      Subsystem: Windows GUI (no console window).
+      Imported DLLs: ADVAPI32, GDI32, IMM32, KERNEL32, msvcrt, ole32,
+      OLEAUT32, SETUPAPI, SHELL32, USER32, VERSION, WINMM - all standard
+      Windows system DLLs. SDL2 is linked statically; no runtime DLLs need
+      to be distributed.
+  * Icon and version resource embedded (windres).
+  * build.bat was written for a Windows MinGW-w64 + CMake installation but
+    could not be executed here (no Windows). Its CMake configuration was
+    verified by the cross build above.
+
+
+3. AUTOMATED TESTS (PERFORMED - tests/test_main.c)
+--------------------------------------------------
+Full run on the Linux build:  gw_tests 1000 40 60
+Result: 104 passed, 0 failed (8 min 46 s).
+A shorter run (gw_tests 100 4 0) after the final source changes:
+101 passed, 0 failed.
+
+Areas covered:
+  Deck construction ............ 52 unique cards; 1000 shuffles stay complete
+  Shuffle ...................... Fisher-Yates; chi-square test of card
+                                 positions over 52,000 shuffles: 2754.1 with
+                                 2601 degrees of freedom (within bounds);
+                                 unbiased bounded sampling checked over
+                                 300,000 draws; deterministic seeds reproduce
+                                 deals exactly
+  Initial deal ................. 13 each, non-dealer first, 27th card exposed,
+                                 cut point honoured
+  Trump ........................ suit of first exposed card
+  Cutting for deal ............. lower card deals, ace low, ties re-cut
+                                 (500 trials)
+  Following suit ............... enforced; illegal play leaves state unchanged;
+                                 relaxed variation allows any card in phase 1
+  Trick resolution ............. same-suit, trump, discard cases
+  Stock allocation ............. winner takes exposed card, loser concealed;
+                                 hands stay at 13
+  Hidden information ........... information state never marks a concealed or
+                                 unrevealed stock card as known (checked at
+                                 every move of 11,000+ hands); swapping the
+                                 opponent's concealed cards with unseen stock
+                                 cards leaves the information state and the
+                                 computer's choice identical (40 positions)
+  Phase transition ............. exactly after trick 13
+  Dealer alternation ........... 10 consecutive hands; first-dealer option
+  Final-phase trick counting ... 13 + 13 in every simulated hand
+  Scoring ...................... difference 9-4 = 5; above six; hands won;
+                                 low game 10 vs 3 gives 4 to the player with 3;
+                                 all-tricks counts 26
+  Tied results ................. all-tricks 13-13 draw scores nothing
+  Rule variations .............. all four simulated
+  Match termination ............ single, best of 3 and 5 (draws not counted),
+                                 first to N, custom, continuous never ends
+  Save-game integrity .......... encode/decode identical; RNG restored;
+                                 reloaded game continues move-for-move
+                                 identically; CRC corruption, wrong version,
+                                 truncation, garbage and a duplicated card
+                                 (valid CRC) all rejected; failed write
+                                 reported without crashing; missing file
+                                 reported
+  Configuration persistence .... save/load identical; invalid values and
+                                 missing file give defaults; incompatible
+                                 scoring corrected
+  Statistics persistence ....... save/load identical; aggregates; assisted
+                                 games kept separate
+  AI legality .................. 0 illegal moves in all simulations
+  Hint legality ................ hint always legal and explained (40 positions)
+  Card conservation ............ checked before every move
+  Endgame search ............... 30 random 13-trick positions solved exactly,
+                                 slowest 285 ms; time-limited search returns a
+                                 legal move
+
+Simulations:
+  * 11,000 complete computer-versus-computer hands (Beginner and
+    Intermediate players) across every allowed combination of the four
+    rule variations and three scoring methods. All 11,000 terminated
+    correctly (245 were draws under All-Tricks).
+  * 40 complete hands with Advanced and Expert players: all legal and
+    complete.
+  * Relative strength on paired deals with seats swapped:
+      Intermediate vs Beginner:  won 86 of 120 hands, trick margin +348
+      Advanced vs Intermediate:  won 56 of 60 hands, trick margin +260
+      Expert vs Intermediate:    won 26 of 30 hands, trick margin +108
+
+
+3a. AUTOMATED TESTS ON WINDOWS (PERFORMED BY THE OWNER)
+-------------------------------------------------------
+RUN-TESTS.BAT (gw_tests.exe 1000 40 60) was run on the owner's Windows
+PC from the release folder.
+Result: 104 passed, 0 failed.
+  * Chi-square position test 2754.1: identical to the Linux run, which
+    confirms that seeded shuffles reproduce exactly on Windows.
+  * 11,000 hands simulated, 11,000 completed, 245 draws: identical.
+  * Slowest 13-trick endgame solve: 359 ms.
+  * 40 Advanced/Expert hands in 304.5 s.
+  * Strength: Intermediate beat Beginner 86 of 120 (+348 tricks);
+    Advanced beat Intermediate 53 of 60 (+232); Expert beat Intermediate
+    26 of 30 (+118). The Advanced and Expert figures differ slightly from
+    the Linux run because those levels think within a time limit.
+This run exercised the Windows-specific code paths of the engine: the
+%LOCALAPPDATA% data folder, safe file replacement (MoveFileEx) and the
+millisecond timer.
+
+
+4. INTERFACE TESTS (PERFORMED ON THE LINUX BUILD UNDER XVFB)
+------------------------------------------------------------
+The program has a developer option that injects key presses and saves the
+virtual screen. Using it, the following were run and their screenshots
+inspected:
+  * Title screen and main menu; Resume disabled when no save exists.
+  * Configuration (all four pages reachable), Statistics, About and
+    licence page, Rules reference (contents, illustrated pages, letter
+    navigation), History essay, tutorial lesson list and lessons.
+  * New game: cut-for-deal message, deal animation, play, hints with
+    explanations, legal-card dimming, F7 last-trick review, F8 history
+    and counting reference, phase transition screen, end-of-hand screen,
+    match-victory screen.
+  * A complete hand played by script to the results screen; statistics
+    file updated in the assisted column (hints used), automatic save
+    removed at match end.
+  * Guided practice hand with recommendations.
+
+Mouse coordinate translation - real X11 mouse clicks (xdotool) on menu
+item 4 at different window shapes; the tutorial opened every time:
+  640x480 (scale 1.0), 1280x960 (2.0), 1200x600 (pillarboxed, 1.25),
+  700x900 (letterboxed, 1.094), 1111x777 (1.619).
+
+Defects found and fixed during this testing: clipped player-name label
+and instruction line; contents-page letters N, P, C, R colliding with page
+commands; spade and club symbols too similar at 7 pixels; played cards too
+dark on the counting reference; "YOU DEALS" / "YOU ... LEADS" grammar; a
+non-deterministic fairness test; a false-positive compiler warning.
+
+
+4a. FIXES AFTER THE OWNER'S FIRST PLAY ON WINDOWS
+-------------------------------------------------
+The owner played the game on Windows (1920 x 1200 full screen) and
+reported two minor issues, both fixed:
+  * History contents page: a long topic title overlapped its page
+    number. Single-column contents lists are now wider.
+  * Fuzzy suit symbols: at the non-integer 2.5x scale, the checkerboard
+    dot pattern used to dim unplayable cards (and to shade alternate
+    rows of the statistics table) produced a fuzzy, moire effect. Both
+    now use flat colours. A new Display option, PIXEL SCALING = WHOLE
+    PIXELS, scales only by whole multiples for perfectly even pixels.
+    Real X11 clicks were re-tested with this option at 1111x777 (1x) and
+    1280x1000 (2x); the intended menu item opened both times.
+
+
+5. NOT TESTED - LIMITATIONS OF THIS ENVIRONMENT
+-----------------------------------------------
+  * The automated tests passed on Windows (section 3a) and the owner has
+    played the game there (section 4a). The developer could not run the
+    Windows build directly: Wine aborts on start-up in the build
+    container.
+  * No test on a clean Windows 10/11 installation.
+  * Audio ran with SDL's dummy driver; the sounds were not listened to.
+  * Real full-screen switching could not be observed (the virtual display
+    has no window manager); the letterbox geometry was tested instead.
+  * Interface testing was scripted, not a person playing every option.
+    Not every configuration option, help page or tutorial answer was
+    exercised individually.
+
+The owner's play on Windows covered the display and general play; the
+latest build (with the fixes in 4a) should be checked the same way.
+
+
+6. KNOWN ISSUES
+---------------
+  * The executable is not code-signed, so Windows SmartScreen may warn on
+    first launch.
+  * Expert thinks for up to 0.7 s per card in the preliminary phase and up
+    to 2 s in the endgame; the interface stays responsive meanwhile.
+  * Hints run on the main thread and may pause the screen for about a
+    quarter of a second.

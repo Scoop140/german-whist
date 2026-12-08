@@ -1,0 +1,53 @@
+GERMAN WHIST - CHANGE LOG
+=========================
+
+VERSION 1.0.0 (December 2026) - first release
+---------------------------------------------
+
+GAME
+ * Complete two-player German Whist against the computer.
+ * Cutting for the first deal (lower card deals, ace low), alternating
+   deal, non-dealer leads, optional player-chosen cut of the pack.
+ * Preliminary phase with exposed/concealed stock cards; endgame of 13
+   tricks; transition screen between the phases.
+ * Rule variations: Traditional, All-Tricks (13-13 draw), Relaxed
+   Following of Suit, High-Low (red = high, black = low).
+ * Scoring: Difference, Tricks Above Six, Hands Won. Incompatible
+   combinations (All-Tricks with Above Six) are disabled.
+ * Match formats: single hand, best of three/five, first to 5, 10, 15,
+   25, 50 points, custom target, continuous play.
+
+COMPUTER OPPONENT
+ * Four levels: Beginner, Intermediate, Advanced, Expert.
+ * Advanced and Expert sample the unseen cards (Monte Carlo) during the
+   preliminary phase and solve the endgame with minimax, alpha-beta
+   pruning, a transposition table, move ordering, equivalent-card
+   pruning and iterative deepening under a time limit.
+ * Fair play enforced by design: the computer and the hint system
+   receive only an information-state structure built from public
+   play and their own hand.
+
+INTERFACE
+ * 640 x 480 virtual screen scaled to any window or full screen with
+   4:3 letterboxing and nearest-neighbour scaling; optional whole-pixel
+   scaling for perfectly even pixels.
+ * Unplayable cards are dimmed with a flat darker shade (no dot pattern),
+   which stays clean at any scale.
+ * Original pixel-art cards (52 faces with court figures, four backs),
+   VGA bitmap font, block-letter title, DOS-style menus and command bar.
+ * Full mouse and keyboard control; single-click or confirmation card
+   selection; legal-card highlighting; hints with explanations;
+   last-trick review; card history; card-counting reference.
+ * Animations at four speeds; square-wave PC-speaker style sounds.
+
+LEARNING AND REFERENCE
+ * 14-lesson interactive tutorial with predetermined positions and a
+   guided practice hand.
+ * 18-section illustrated rules reference with contents and page numbers.
+ * Illustrated history essay with bibliography.
+
+PERSISTENCE
+ * Five save slots plus automatic save; versioned, CRC-checked save
+   format; safe replacement on write; corrupted files rejected.
+ * Settings and statistics (per level, per variation, assisted and
+   unassisted) kept in %LOCALAPPDATA%\GermanWhist\.

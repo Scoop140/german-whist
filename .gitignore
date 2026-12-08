@@ -1,0 +1,8 @@
+build/
+build-win/
+dist/
+*.exe
+*.o
+*.zip
+gw_test_data/
+TEST-RESULTS.TXT

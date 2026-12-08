@@ -1,0 +1,94 @@
+GERMAN WHIST 1.0 - LICENCE AND THIRD-PARTY NOTICES
+==================================================
+
+GERMAN WHIST 1.0
+----------------
+Program code, card artwork, title lettering, mouse pointer, icon, sound
+effects, tutorial, rules reference and history text: copyright (c) 2026
+the owner of this program. All rights reserved. The owner may choose to
+release the program under a licence of their choosing.
+
+The game was written with Claude, an AI model made by Anthropic. It is
+not affiliated with Moonlite Software or any other publisher; no assets
+from any other game were used.
+
+
+SIMPLE DIRECTMEDIA LAYER (SDL2) 2.30.10 - linked statically
+-----------------------------------------------------------
+Simple DirectMedia Layer
+Copyright (C) 1997-2024 Sam Lantinga <slouken@libsdl.org>
+
+This software is provided 'as-is', without any express or implied
+warranty.  In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.
+
+
+BITMAP FONTS
+------------
+The 8x16 and 8x8 VGA-style glyphs (ASCII range only) were converted from
+the Lat15-VGA16 and Lat15-VGA8 console fonts of the Debian console-setup
+package, whose copyright file states: "All console fonts are public
+domain by nature."
+
+
+MINGW-W64 RUNTIME - start-up code linked into GermanWhist.exe
+-------------------------------------------------------------
+Files: *
+Copyright: 2009-2016 the mingw-w64 project
+License: ZPL-2.1
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+   1. Redistributions in source code must retain the accompanying
+      copyright notice, this list of conditions, and the following
+      disclaimer.
+   2. Redistributions in binary form must reproduce the accompanying
+      copyright notice, this list of conditions, and the following
+      disclaimer in the documentation and/or other materials provided
+      with the distribution.
+   3. Names of the copyright holders must not be used to endorse or
+      promote products derived from this software without prior
+      written permission from the copyright holders.
+   4. The right to distribute this software or to use it for any
+      purpose does not give you the right to use Servicemarks (sm) or
+      Trademarks (tm) of the copyright holders.  Use of them is
+      covered by separate agreement with the copyright holders.
+   5. If any files are modified, you must cause the modified files to
+      carry prominent notices stating that you changed the files and
+      the date of any change.
+
+Disclaimer
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ``AS IS'' AND ANY
+EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+
+GCC RUNTIME (libgcc)
+--------------------
+Portions of the GCC runtime library are linked into the executables under
+the GCC Runtime Library Exception, version 3.1, which permits
+distribution of the resulting executables without additional notice
+requirements.
